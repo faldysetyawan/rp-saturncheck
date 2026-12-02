@@ -1,0 +1,166 @@
+{
+  "tool": "rp-saturncheck",
+  "version": "0.1.0",
+  "network": "mainnet",
+  "block": 26000000,
+  "generated_at": "2026-12-02T21:25:21.309030+00:00",
+  "node": "0x1111111111111111111111111111111111111111",
+  "registered": true,
+  "contracts": {
+    "rocketNodeManager": "0xcf2d76a7499d3acb5a22ce83c027651e8d76e250",
+    "rocketMinipoolManager": "0xe54b8c641fd96de5d6747f47c19964c6b824d62c",
+    "rocketMegapoolManager": "0xf2ccd522ba5ffeda28fe0389963845d61f342034",
+    "rocketNodeStaking": "0xedfc7dcae43ff954577a2875a9d805874490ee3e",
+    "rocketNodeDeposit": "0x6b13698c306a297fee1383cdc2c65d63781d2d47",
+    "rocketDepositPool": "0xce15294273cfb9d9b628f4d61636623decdf4fdc",
+    "rocketTokenRETH": "0xae78736cd615f374d3085123a210448e74fc6393",
+    "rocketTokenRPL": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f"
+  },
+  "findings": [
+    {
+      "level": "info",
+      "text": "1 minipool(s) in Prelaunch are waiting to be staked by the operator."
+    }
+  ],
+  "registration": {
+    "registration_time": 1704067200,
+    "timezone": "Asia/Jakarta",
+    "withdrawal_address": "0x5555555555555555555555555555555555555555",
+    "average_node_fee_wei": 140000000000000000,
+    "smoothing_pool_opted_in": true,
+    "unclaimed_rewards_wei": 0
+  },
+  "express_queue": {
+    "tickets": 2,
+    "tickets_provisioned": true
+  },
+  "staking": {
+    "rpl_staked_wei": 500000000000000000000,
+    "rpl_megapool_staked_wei": 300000000000000000000,
+    "rpl_legacy_staked_wei": 200000000000000000000,
+    "rpl_unstaking_wei": 0,
+    "rpl_locked_wei": 0,
+    "eth_bonded_wei": 28000000000000000000,
+    "eth_megapool_bonded_wei": 12000000000000000000,
+    "eth_minipool_bonded_wei": 16000000000000000000,
+    "eth_borrowed_wei": 132000000000000000000,
+    "collateralisation_ratio_wei": 5714285714285714285,
+    "minimum_legacy_rpl_stake_wei": 150000000000000000000
+  },
+  "deposit": {
+    "bond_requirement_1_validator_wei": 4000000000000000000,
+    "deposit_credit_wei": 1000000000000000000,
+    "usable_credit_and_balance_wei": 5000000000000000000
+  },
+  "minipools": {
+    "total": 2,
+    "active": 2,
+    "staking": 1,
+    "finalised": 0,
+    "listed": [
+      {
+        "address": "0x2222222222222222222222222222222222222222",
+        "status": "Staking",
+        "finalised": false,
+        "node_deposit_wei": 8000000000000000000,
+        "user_deposit_wei": 24000000000000000000,
+        "node_fee_wei": 140000000000000000,
+        "vacant": false,
+        "can_stake": false
+      },
+      {
+        "address": "0x3333333333333333333333333333333333333333",
+        "status": "Prelaunch",
+        "finalised": false,
+        "node_deposit_wei": 8000000000000000000,
+        "user_deposit_wei": 24000000000000000000,
+        "node_fee_wei": 140000000000000000,
+        "vacant": false,
+        "can_stake": true
+      }
+    ],
+    "truncated": false
+  },
+  "megapool": {
+    "deployed": true,
+    "address": "0x4444444444444444444444444444444444444444",
+    "validator_count": 3,
+    "active_validators": 2,
+    "exiting_validators": 0,
+    "locked_validators": 0,
+    "node_bond_wei": 12000000000000000000,
+    "user_capital_wei": 84000000000000000000,
+    "node_queued_bond_wei": 4000000000000000000,
+    "user_queued_capital_wei": 28000000000000000000,
+    "debt_wei": 0,
+    "refund_value_wei": 0,
+    "pending_rewards_wei": 250000000000000000,
+    "new_validator_bond_requirement_wei": 4000000000000000000,
+    "delegate_expired": false,
+    "validators": [
+      {
+        "lastAssignmentTime": 1735689600,
+        "lastRequestedValue": 32000,
+        "lastRequestedBond": 4000,
+        "depositValue": 32000000000,
+        "staked": true,
+        "exited": false,
+        "inQueue": false,
+        "inPrestake": false,
+        "expressUsed": false,
+        "dissolved": false,
+        "exiting": false,
+        "locked": false,
+        "exitBalance": 0,
+        "lockedTime": 0,
+        "validator_id": 0,
+        "pubkey": "0x010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      {
+        "lastAssignmentTime": 1735689600,
+        "lastRequestedValue": 32000,
+        "lastRequestedBond": 4000,
+        "depositValue": 32000000000,
+        "staked": true,
+        "exited": false,
+        "inQueue": false,
+        "inPrestake": false,
+        "expressUsed": false,
+        "dissolved": false,
+        "exiting": false,
+        "locked": false,
+        "exitBalance": 0,
+        "lockedTime": 0,
+        "validator_id": 1,
+        "pubkey": "0x020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202"
+      },
+      {
+        "lastAssignmentTime": 1735689600,
+        "lastRequestedValue": 32000,
+        "lastRequestedBond": 4000,
+        "depositValue": 0,
+        "staked": false,
+        "exited": false,
+        "inQueue": true,
+        "inPrestake": false,
+        "expressUsed": true,
+        "dissolved": false,
+        "exiting": false,
+        "locked": false,
+        "exitBalance": 0,
+        "lockedTime": 0,
+        "validator_id": 2,
+        "pubkey": "0x030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303"
+      }
+    ],
+    "validators_truncated": false
+  },
+  "protocol_context": {
+    "deposit_pool_excess_balance_wei": 1500000000000000000000,
+    "express_queue_length": 12,
+    "standard_queue_length": 340,
+    "reth_exchange_rate_wei": 1150000000000000000,
+    "reth_total_collateral_wei": 400000000000000000000000,
+    "reth_collateral_rate_wei": 250000000000000000
+  }
+}
