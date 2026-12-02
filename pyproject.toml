@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rp-saturncheck"
+version = "0.1.0"
+description = "Read-only Saturn-era Rocket Pool node readiness reports (JSON + Markdown)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rp-saturncheck = "rp_saturncheck.cli:main"
+
+[tool.setuptools]
+packages = ["rp_saturncheck"]
