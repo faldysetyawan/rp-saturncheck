@@ -1,0 +1,127 @@
+{
+  "tool": "rp-saturncheck",
+  "version": "0.1.0",
+  "network": "mainnet",
+  "block": 26545178,
+  "generated_at": "2026-12-02T21:39:49.512074+00:00",
+  "node": "0x732383f65284c683d8707d74589a8cb0d7bfa1ef",
+  "registered": true,
+  "contracts": {
+    "rocketNodeManager": "0xcf2d76a7499d3acb5a22ce83c027651e8d76e250",
+    "rocketMinipoolManager": "0xe54b8c641fd96de5d6747f47c19964c6b824d62c",
+    "rocketMegapoolManager": "0xf2ccd522ba5ffeda28fe0389963845d61f342034",
+    "rocketNodeStaking": "0xedfc7dcae43ff954577a2875a9d805874490ee3e",
+    "rocketNodeDeposit": "0x6b13698c306a297fee1383cdc2c65d63781d2d47",
+    "rocketDepositPool": "0xce15294273cfb9d9b628f4d61636623decdf4fdc",
+    "rocketTokenRETH": "0xae78736cd615f374d3085123a210448e74fc6393",
+    "rocketTokenRPL": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f"
+  },
+  "findings": [
+    {
+      "level": "ok",
+      "text": "No readiness issues detected at this block."
+    }
+  ],
+  "registration": {
+    "registration_time": 1796110415,
+    "timezone": "Etc/UTC",
+    "withdrawal_address": "0x732383f65284c683d8707d74589a8cb0d7bfa1ef",
+    "average_node_fee_wei": 0,
+    "smoothing_pool_opted_in": true,
+    "unclaimed_rewards_wei": 0
+  },
+  "express_queue": {
+    "tickets": 0,
+    "tickets_provisioned": true
+  },
+  "staking": {
+    "rpl_staked_wei": 0,
+    "rpl_megapool_staked_wei": 0,
+    "rpl_legacy_staked_wei": 0,
+    "rpl_unstaking_wei": 0,
+    "rpl_locked_wei": 0,
+    "eth_bonded_wei": 8000000000000000000,
+    "eth_megapool_bonded_wei": 8000000000000000000,
+    "eth_minipool_bonded_wei": 0,
+    "eth_borrowed_wei": 56000000000000000000,
+    "collateralisation_ratio_wei": 2000000000000000000,
+    "minimum_legacy_rpl_stake_wei": 0
+  },
+  "deposit": {
+    "bond_requirement_1_validator_wei": 4000000000000000000,
+    "deposit_credit_wei": 0,
+    "usable_credit_and_balance_wei": 0
+  },
+  "minipools": {
+    "total": 0,
+    "active": 0,
+    "staking": 0,
+    "finalised": 0,
+    "listed": [],
+    "truncated": false
+  },
+  "megapool": {
+    "deployed": true,
+    "address": "0x9eb8caab0c0118d58d2e33ce9c1df6f5a2549e2e",
+    "validator_count": 2,
+    "active_validators": 2,
+    "exiting_validators": 0,
+    "locked_validators": 0,
+    "node_bond_wei": 0,
+    "user_capital_wei": 0,
+    "node_queued_bond_wei": 8000000000000000000,
+    "user_queued_capital_wei": 56000000000000000000,
+    "debt_wei": 0,
+    "refund_value_wei": 0,
+    "pending_rewards_wei": 0,
+    "new_validator_bond_requirement_wei": 4000000000000000000,
+    "delegate_expired": false,
+    "validators": [
+      {
+        "lastAssignmentTime": 0,
+        "lastRequestedValue": 32000,
+        "lastRequestedBond": 4000,
+        "depositValue": 0,
+        "staked": false,
+        "exited": false,
+        "inQueue": true,
+        "inPrestake": false,
+        "expressUsed": false,
+        "dissolved": false,
+        "exiting": false,
+        "locked": false,
+        "exitBalance": 0,
+        "lockedTime": 0,
+        "validator_id": 0,
+        "pubkey": "0xa3802b997d3c0738496d588c9692c161f7ea6febbaf42d8319b8334b959e16920821200271037a4723371eacf6bc84cb"
+      },
+      {
+        "lastAssignmentTime": 0,
+        "lastRequestedValue": 32000,
+        "lastRequestedBond": 4000,
+        "depositValue": 0,
+        "staked": false,
+        "exited": false,
+        "inQueue": true,
+        "inPrestake": false,
+        "expressUsed": false,
+        "dissolved": false,
+        "exiting": false,
+        "locked": false,
+        "exitBalance": 0,
+        "lockedTime": 0,
+        "validator_id": 1,
+        "pubkey": "0x937968a68d6ef0434a836e1d495679de5b26e8528ff08ce065bb397157f639021e2fe076102597c9c0e82402f099bd2f"
+      }
+    ],
+    "validators_truncated": false
+  },
+  "protocol_context": {
+    "deposit_pool_excess_balance_wei": 0,
+    "express_queue_length": 220,
+    "standard_queue_length": 458,
+    "reth_exchange_rate_wei": 1176812008511048549,
+    "reth_total_collateral_wei": 19,
+    "reth_collateral_rate_wei": 0
+  }
+}
