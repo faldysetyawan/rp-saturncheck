@@ -3,7 +3,7 @@
 - Node: `0x1111111111111111111111111111111111111111`
 - Network: mainnet
 - Block: 26000000
-- Generated: 2026-12-02T21:25:21.309030+00:00
+- Generated: 2026-12-03T05:33:37.146599+00:00
 - Registered: yes
 
 ## Findings
@@ -61,6 +61,15 @@
 - Queue lengths: express 12 · standard 340
 - rETH exchange rate: 1.150000 ETH per rETH
 - rETH total collateral: 400000.000000 ETH · collateral rate: 0.2500
+
+## What these numbers mean
+
+- **Bond and borrowed ETH**: the operator's own ETH locked per validator (4 ETH per megapool validator in the Saturn era, 8/16 ETH for legacy minipools) and the user ETH matched against it. Docs: https://docs.rocketpool.net/guides/node
+- **RPL stake**: RPL collateral backing the bonded ETH; the collateralisation ratio compares RPL value to borrowed ETH and gates legacy reward share. Docs: https://docs.rocketpool.net/guides/node/rewards
+- **Express tickets**: one-time priority passes that let new megapool validators skip the standard capital queue. Docs: https://docs.rocketpool.net/guides/node/megapools
+- **Megapool debt and locked validators**: debt is repaid from rewards before distribution; a locked validator had its exit challenged and needs operator attention. Docs: https://docs.rocketpool.net/guides/node/megapools
+- **Deposit credit**: ETH the node can reuse for new validators without a fresh deposit. Docs: https://docs.rocketpool.net/guides/node
+- **Protocol context**: deposit-pool excess and queue lengths show whether new capital is waiting for validators or validators are waiting for capital; the rETH exchange rate is the ETH value of 1 rETH. Docs: https://docs.rocketpool.net/guides/staking/reth
 
 ## Contracts resolved via RocketStorage
 

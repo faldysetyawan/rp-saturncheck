@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>rETH liquidity snapshot — block 26000000</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 52rem; padding: 0 1rem; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #ccc; padding: 0.3rem 0.5rem; text-align: left; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>rETH liquidity snapshot</h1>
+<p>Network: mainnet · Block: 26000000 ·
+Generated: 2026-12-03T12:35:29.159917+00:00</p>
+<h2>Findings</h2>
+<ul>
+<li>[info] Deposits are enabled: minting rETH at the protocol rate is open (minimum 0.010000 ETH, maximum single deposit 10000.000000 ETH).</li>
+<li>[info] Redemption collateral is 120.000000 ETH, enough to burn up to 100.000000 rETH at the protocol rate at this block.</li>
+<li>[info] 10 validator(s) are queued for user capital (express 3, standard 7); new deposits are assigned against this demand.</li>
+</ul>
+<h2>Metrics</h2>
+<table>
+<tr><th>Metric</th><th>Value (wei/raw)</th><th>Value (ETH)</th></tr>
+<tr><td>block</td><td>26000000</td><td></td></tr>
+<tr><td>deposit_pool_balance</td><td>500000000000000000000</td><td>500.000000</td></tr>
+<tr><td>deposit_pool_node_balance</td><td>100000000000000000000</td><td>100.000000</td></tr>
+<tr><td>deposit_pool_user_balance</td><td>400000000000000000000</td><td>400.000000</td></tr>
+<tr><td>deposit_pool_excess_balance</td><td>50000000000000000000</td><td>50.000000</td></tr>
+<tr><td>maximum_deposit_amount</td><td>10000000000000000000000</td><td>10000.000000</td></tr>
+<tr><td>express_queue_length</td><td>3</td><td></td></tr>
+<tr><td>standard_queue_length</td><td>7</td><td></td></tr>
+<tr><td>deposit_enabled</td><td>true</td><td></td></tr>
+<tr><td>minimum_deposit</td><td>10000000000000000</td><td>0.010000</td></tr>
+<tr><td>maximum_deposit_pool_size</td><td>6000000000000000000000000</td><td>6000000.000000</td></tr>
+<tr><td>deposit_fee</td><td>500000000000000</td><td>0.000500</td></tr>
+<tr><td>reth_exchange_rate</td><td>1200000000000000000</td><td>1.200000</td></tr>
+<tr><td>reth_total_collateral</td><td>120000000000000000000</td><td>120.000000</td></tr>
+<tr><td>reth_collateral_rate</td><td>30000000000000000</td><td>0.030000</td></tr>
+<tr><td>reth_total_supply</td><td>400000000000000000000000</td><td>400000.000000</td></tr>
+<tr><td>eth_value_of_1_reth</td><td>1200000000000000000</td><td>1.200000</td></tr>
+<tr><td>reth_value_of_1_eth</td><td>833333333333333333</td><td>0.833333</td></tr>
+<tr><td>reth_contract_eth_balance</td><td>70000000000000000000</td><td>70.000000</td></tr>
+<tr><td>network_total_eth_balance</td><td>480000000000000000000000</td><td>480000.000000</td></tr>
+<tr><td>network_total_reth_supply</td><td>400000000000000000000000</td><td>400000.000000</td></tr>
+<tr><td>network_balances_block</td><td>25999900</td><td></td></tr>
+<tr><td>network_balances_timestamp</td><td>1700000000</td><td></td></tr>
+<tr><td>eth_utilisation_rate</td><td>970000000000000000</td><td>0.970000</td></tr>
+<tr><td>redemption_capacity_eth</td><td>120000000000000000000</td><td>120.000000</td></tr>
+<tr><td>max_redeemable_reth</td><td>100000000000000000000</td><td>100.000000</td></tr>
+<tr><td>deposit_pool_headroom</td><td>10000000000000000000000</td><td>10000.000000</td></tr>
+<tr><td>collateral_share_of_supply_pct</td><td>0.0300</td><td></td></tr>
+</table>
+<h2>What these numbers mean</h2>
+<dl>
+<dt>deposit_pool_balance</dt><dd>ETH currently held by the deposit pool, waiting to be assigned to validators or available as excess collateral. Docs: https://docs.rocketpool.net/guides/staking/overview</dd>
+<dt>excess_balance</dt><dd>Deposit-pool ETH above what the validator queues can absorb. This excess can move to the rETH contract to collateralise redemptions (burns).</dd>
+<dt>user_balance</dt><dd>Signed user-side pool balance (pool balance minus node bond ETH in the queue). It is negative when queued node bonds exceed user deposits — a sign of strong validator demand for capital, not an accounting error.</dd>
+<dt>total_collateral</dt><dd>ETH immediately available for rETH redemptions: the rETH contract balance plus deposit-pool excess. A burn larger than this cannot settle at the protocol rate right now.</dd>
+<dt>exchange_rate</dt><dd>ETH value of 1 rETH at the protocol rate. rETH is non-rebasing, so staking rewards accrue through this rate rising over time. Docs: https://docs.rocketpool.net/guides/staking/reth</dd>
+<dt>queues</dt><dd>Validators waiting for user capital: the express queue is served first, then the standard queue. Long queues mean new deposits are assigned quickly; empty queues mean deposits wait in the pool.</dd>
+<dt>utilisation</dt><dd>Share of protocol ETH actively staked, as reported by the network balances contract at its last balances update.</dd>
+</dl>
+<p>This snapshot reports dated on-chain conditions only. It does not mint,
+redeem, or recommend a trade.</p>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "tool": "rp-saturncheck",
+  "report": "reth-liquidity-snapshot",
+  "version": "0.1.0",
+  "network": "mainnet",
+  "block": 26000000,
+  "generated_at": "2026-12-03T12:35:29.159917+00:00",
+  "contracts": {
+    "rocketDepositPool": "0xce15294273cfb9d9b628f4d61636623decdf4fdc",
+    "rocketTokenRETH": "0xae78736cd615f374d3085123a210448e74fc6393",
+    "rocketDAOProtocolSettingsDeposit": "0x6666666666666666666666666666666666666666",
+    "rocketNetworkBalances": "0x7777777777777777777777777777777777777777"
+  },
+  "deposit_pool": {
+    "balance_wei": 500000000000000000000,
+    "node_balance_wei": 100000000000000000000,
+    "user_balance_wei": 400000000000000000000,
+    "excess_balance_wei": 50000000000000000000,
+    "maximum_deposit_amount_wei": 10000000000000000000000,
+    "express_queue_length": 3,
+    "standard_queue_length": 7
+  },
+  "deposit_settings": {
+    "deposit_enabled": true,
+    "minimum_deposit_wei": 10000000000000000,
+    "maximum_deposit_pool_size_wei": 6000000000000000000000000,
+    "deposit_fee_wei": 500000000000000
+  },
+  "reth": {
+    "exchange_rate_wei": 1200000000000000000,
+    "total_collateral_wei": 120000000000000000000,
+    "collateral_rate_wei": 30000000000000000,
+    "total_supply_wei": 400000000000000000000000,
+    "eth_value_of_1_reth_wei": 1200000000000000000,
+    "reth_value_of_1_eth_wei": 833333333333333333,
+    "contract_eth_balance_wei": 70000000000000000000
+  },
+  "network_balances": {
+    "total_eth_balance_wei": 480000000000000000000000,
+    "total_reth_supply_wei": 400000000000000000000000,
+    "balances_block": 25999900,
+    "balances_timestamp": 1700000000,
+    "eth_utilisation_rate_wei": 970000000000000000
+  },
+  "derived": {
+    "redemption_capacity_eth_wei": 120000000000000000000,
+    "max_redeemable_reth_wei": 100000000000000000000,
+    "deposit_pool_headroom_wei": 10000000000000000000000,
+    "collateral_share_of_supply_pct": "0.0300"
+  },
+  "explanations": {
+    "deposit_pool_balance": "ETH currently held by the deposit pool, waiting to be assigned to validators or available as excess collateral. Docs: https://docs.rocketpool.net/guides/staking/overview",
+    "excess_balance": "Deposit-pool ETH above what the validator queues can absorb. This excess can move to the rETH contract to collateralise redemptions (burns).",
+    "user_balance": "Signed user-side pool balance (pool balance minus node bond ETH in the queue). It is negative when queued node bonds exceed user deposits \u2014 a sign of strong validator demand for capital, not an accounting error.",
+    "total_collateral": "ETH immediately available for rETH redemptions: the rETH contract balance plus deposit-pool excess. A burn larger than this cannot settle at the protocol rate right now.",
+    "exchange_rate": "ETH value of 1 rETH at the protocol rate. rETH is non-rebasing, so staking rewards accrue through this rate rising over time. Docs: https://docs.rocketpool.net/guides/staking/reth",
+    "queues": "Validators waiting for user capital: the express queue is served first, then the standard queue. Long queues mean new deposits are assigned quickly; empty queues mean deposits wait in the pool.",
+    "utilisation": "Share of protocol ETH actively staked, as reported by the network balances contract at its last balances update."
+  },
+  "findings": [
+    {
+      "level": "info",
+      "text": "Deposits are enabled: minting rETH at the protocol rate is open (minimum 0.010000 ETH, maximum single deposit 10000.000000 ETH)."
+    },
+    {
+      "level": "info",
+      "text": "Redemption collateral is 120.000000 ETH, enough to burn up to 100.000000 rETH at the protocol rate at this block."
+    },
+    {
+      "level": "info",
+      "text": "10 validator(s) are queued for user capital (express 3, standard 7); new deposits are assigned against this demand."
+    }
+  ]
+}

@@ -27,6 +27,15 @@ python3 -m rp_saturncheck readiness 0x1111111111111111111111111111111111111111 \
 python3 -m rp_saturncheck readiness <node-address> \
   --out report.json --markdown report.md
 
+# rETH liquidity snapshot (JSON + HTML + CSV + Markdown)
+python3 -m rp_saturncheck liquidity \
+  --out liquidity.json --html liquidity.html \
+  --csv liquidity.csv --markdown liquidity.md
+
+# Offline liquidity demo against the bundled synthetic fixture
+python3 -m rp_saturncheck liquidity \
+  --fixture fixtures/liquidity_synthetic.json --out liquidity.json
+
 # Hoodi testnet
 python3 -m rp_saturncheck readiness <node-address> --network hoodi \
   --out report.json --markdown report.md
@@ -59,20 +68,65 @@ the RPC responses as a fixture while generating a report.
 - **Protocol context** — deposit-pool excess balance, express/standard
   queue lengths, rETH exchange rate and collateral.
 - **Contracts** — every address resolved via RocketStorage at that block.
+- **What these numbers mean** — plain-language explanations of bond,
+  RPL stake, express tickets, megapool debt/locked validators and
+  protocol context, each linked to the official Rocket Pool docs.
+
+## Liquidity snapshot
+
+`rp-saturncheck liquidity` produces a dated snapshot of the conditions
+that matter to people minting or redeeming rETH, at one pinned block:
+
+- **Deposit pool** — balance (node/user split; the user balance is a
+  signed value and goes negative when queued node bonds exceed user
+  deposits), excess balance, maximum single deposit,
+  express/standard queue lengths.
+- **Deposit settings** — deposits enabled, minimum deposit, pool-size
+  cap, deposit fee.
+- **rETH** — exchange rate, total collateral, collateral rate, total
+  supply, ETH value of 1 rETH and rETH value of 1 ETH, contract ETH
+  balance.
+- **Network balances** — total ETH, total rETH supply, balances
+  block/timestamp, ETH utilisation rate.
+- **Derived** — redemption capacity (ETH and max burnable rETH),
+  deposit-pool headroom, collateral share of supply.
+- **Findings + explanations** — plain-language summary with links to
+  official docs. The snapshot reports conditions only; it never mints,
+  redeems, or recommends a trade.
+
+Outputs: JSON, a self-contained static HTML page, a flat CSV export
+(`metric,value_wei_or_raw,value_eth`) for archiving/diffing, and
+Markdown. Sample outputs live in `samples/`.
+
+**Recorded mainnet sample** (`samples/liquidity-mainnet-sample.*`,
+fixture `fixtures/liquidity_mainnet.json`, block 26549646,
+2026-12-03): 1 rETH = 1.176880 ETH; rETH supply 300,918.47;
+deposit-pool balance 0.336320 ETH against 2,688 ETH of queued node
+bonds (signed user balance −2,687.663680 ETH); 672 validators queued
+(express 214, standard 458); redemption collateral effectively zero
+(10,715,351,621 wei) — protocol-rate burns were constrained at that
+block while validator demand for capital was high. Reproduce it
+offline with
+`python3 -m rp_saturncheck liquidity --fixture fixtures/liquidity_mainnet.json`.
 
 ## Fixtures
 
 Tests replay recorded RPC responses so results are reproducible without
-network access. `fixtures/synthetic_mainnet.json` is an offline-generated
-fixture with invented values (see its `note` field) used by the test
-suite; regenerate it with `python3 fixtures/make_synthetic_fixture.py`.
-Recorded mainnet fixtures are produced with `--record` and carry the
-block number they were taken at.
+network access. `fixtures/synthetic_mainnet.json` and
+`fixtures/liquidity_synthetic.json` are offline-generated fixtures with
+invented values (see their `note` fields) used by the test suite;
+regenerate them with `python3 fixtures/make_synthetic_fixture.py` and
+`python3 fixtures/make_synthetic_liquidity_fixture.py`. Recorded
+mainnet fixtures are produced with `--record` and carry the block
+number they were taken at: `fixtures/mainnet_sample.json` (readiness)
+and `fixtures/liquidity_mainnet.json` (liquidity, block 26549646) are
+real recorded chain responses.
 
 ## Roadmap
 
 - M2: rETH liquidity snapshot (HTML + CSV/JSON), completed report
-  explanations with links to official docs, published mainnet samples.
+  explanations, and the recorded mainnet liquidity sample — built,
+  tested, and recorded pre-award.
 - M3: Bahasa Indonesia operator & rETH guide, v1.0.
 
 ## Sources

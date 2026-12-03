@@ -1,0 +1,78 @@
+{
+  "tool": "rp-saturncheck",
+  "report": "reth-liquidity-snapshot",
+  "version": "0.1.0",
+  "network": "mainnet",
+  "block": 26549646,
+  "generated_at": "2026-12-03T12:35:29.013981+00:00",
+  "contracts": {
+    "rocketDepositPool": "0xce15294273cfb9d9b628f4d61636623decdf4fdc",
+    "rocketTokenRETH": "0xae78736cd615f374d3085123a210448e74fc6393",
+    "rocketDAOProtocolSettingsDeposit": "0x227be8dd01df8ad9bed0178e4f8cec2996c5c365",
+    "rocketNetworkBalances": "0x1d9f14c6bfd8358b589964bad8665add248e9473"
+  },
+  "deposit_pool": {
+    "balance_wei": 336320333442741935,
+    "node_balance_wei": 2688000000000000000000,
+    "user_balance_wei": -2687663679666557258065,
+    "excess_balance_wei": 0,
+    "maximum_deposit_amount_wei": 6021503663679666557258065,
+    "express_queue_length": 214,
+    "standard_queue_length": 458
+  },
+  "deposit_settings": {
+    "deposit_enabled": true,
+    "minimum_deposit_wei": 10000000000000000,
+    "maximum_deposit_pool_size_wei": 6000000000000000000000000,
+    "deposit_fee_wei": 500000000000000
+  },
+  "reth": {
+    "exchange_rate_wei": 1176879713910283867,
+    "total_collateral_wei": 10715351621,
+    "collateral_rate_wei": 30256,
+    "total_supply_wei": 300918470355464799798316,
+    "eth_value_of_1_reth_wei": 1176879713910283867,
+    "reth_value_of_1_eth_wei": 849704509458672003,
+    "contract_eth_balance_wei": 10715351621
+  },
+  "network_balances": {
+    "total_eth_balance_wei": 354194440172532674743768,
+    "total_reth_supply_wei": 300960613039790825276222,
+    "balances_block": 26547676,
+    "balances_timestamp": 1796278787,
+    "eth_utilisation_rate_wei": 994018982201937611
+  },
+  "derived": {
+    "redemption_capacity_eth_wei": 10715351621,
+    "max_redeemable_reth_wei": 9104882592,
+    "deposit_pool_headroom_wei": 6021503663679666557258065,
+    "collateral_share_of_supply_pct": "0.0000"
+  },
+  "explanations": {
+    "deposit_pool_balance": "ETH currently held by the deposit pool, waiting to be assigned to validators or available as excess collateral. Docs: https://docs.rocketpool.net/guides/staking/overview",
+    "excess_balance": "Deposit-pool ETH above what the validator queues can absorb. This excess can move to the rETH contract to collateralise redemptions (burns).",
+    "user_balance": "Signed user-side pool balance (pool balance minus node bond ETH in the queue). It is negative when queued node bonds exceed user deposits \u2014 a sign of strong validator demand for capital, not an accounting error.",
+    "total_collateral": "ETH immediately available for rETH redemptions: the rETH contract balance plus deposit-pool excess. A burn larger than this cannot settle at the protocol rate right now.",
+    "exchange_rate": "ETH value of 1 rETH at the protocol rate. rETH is non-rebasing, so staking rewards accrue through this rate rising over time. Docs: https://docs.rocketpool.net/guides/staking/reth",
+    "queues": "Validators waiting for user capital: the express queue is served first, then the standard queue. Long queues mean new deposits are assigned quickly; empty queues mean deposits wait in the pool.",
+    "utilisation": "Share of protocol ETH actively staked, as reported by the network balances contract at its last balances update."
+  },
+  "findings": [
+    {
+      "level": "info",
+      "text": "Deposits are enabled: minting rETH at the protocol rate is open (minimum 0.010000 ETH, maximum single deposit 6021503.663680 ETH)."
+    },
+    {
+      "level": "attention",
+      "text": "Redemption collateral is effectively zero (10715351621 wei) at this block: rETH cannot be burned at the protocol rate right now, so exits depend on secondary-market liquidity until collateral refills."
+    },
+    {
+      "level": "info",
+      "text": "672 validator(s) are queued for user capital (express 214, standard 458); new deposits are assigned against this demand."
+    },
+    {
+      "level": "info",
+      "text": "User balance is negative (-2687.663680 ETH): node operators have bonded more ETH into the validator queue than users have deposited, so new deposits are assigned against queued demand immediately."
+    }
+  ]
+}
