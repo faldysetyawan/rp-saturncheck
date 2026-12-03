@@ -129,6 +129,13 @@ real recorded chain responses.
   tested, and recorded pre-award.
 - M3: Bahasa Indonesia operator & rETH guide, v1.0.
 
+## Documentation
+
+- [Panduan operator (Bahasa Indonesia)](docs/panduan-operator-id.md) —
+  full operator guide: installation, both commands with verified
+  examples, how to read every finding, offline fixture reproduction,
+  troubleshooting, Saturn context, glossary, and FAQ.
+
 ## Sources
 
 Contract names, function signatures and struct layouts follow the
